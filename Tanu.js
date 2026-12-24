@@ -13,7 +13,7 @@ const APP_TIMEZONE = 'Asia/Kolkata';
 
 const PASSWORD_USER_MAP = {
     'PEC': 'Pandhari',
-    'Tanuu': 'Tanuu'
+    'Tanu': 'Aho'
 };
 
 let messageHistory = [];
@@ -53,7 +53,7 @@ app.get('/recent-updates', (req, res) => {
         return res.status(401).json({ error: 'Invalid password' });
     }
 
-    const partner = currentUser === 'Pandhari' ? 'Tanuu' : 'Pandhari';
+    const partner = currentUser === 'Pandhari' ? 'Tanu' : 'Pandhari';
     const partnerMessages = messageHistory.filter(
         msg => msg.sender === partner && !msg.deleted && Number(msg.createdAt || 0) > since
     );
@@ -79,7 +79,7 @@ app.get('/', (req, res) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tanuu & Pandhari Chat 💗</title>
+    <title>Tanu & Pandhari Chat 💗</title>
 
     <style>
         * {
@@ -627,7 +627,7 @@ app.get('/', (req, res) => {
 
     <div id="login-screen">
         <div class="login-card">
-            <h2>Tanuu & Pandhari 💗</h2>
+            <h2>Tanu & Pandhari 💗</h2>
 
             <div id="login-error" class="error-msg"></div>
 
@@ -652,7 +652,7 @@ app.get('/', (req, res) => {
 
                 <div class="user-name-box">
                     <span id="chat-partner-name" class="user-name">
-                        Tanuu 💗
+                        Tanu 💗
                     </span>
 
                     <span id="partner-status" class="status">
@@ -744,7 +744,7 @@ app.get('/', (req, res) => {
 
     <div id="call-modal">
         <div class="call-header">
-            <div id="call-partner-label" class="call-partner-title">Tanuu</div>
+            <div id="call-partner-label" class="call-partner-title">Tanu</div>
             <div id="call-status-label" class="call-state-text">Connecting...</div>
         </div>
 
@@ -815,7 +815,7 @@ app.get('/', (req, res) => {
         let isMuted = false;
         let isSpeakerOn = false;
 
-        const LOGIN_STORAGE_KEY = 'tanuu_chat_session_v1';
+        const LOGIN_STORAGE_KEY = 'Tanu_chat_session_v1';
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
         const rtcConfig = {
@@ -1027,7 +1027,7 @@ app.get('/', (req, res) => {
                 loginScreen.style.display = 'none';
                 chatScreen.style.display = 'flex';
 
-                partnerName = currentUser === 'Pandhari' ? 'Tanuu' : 'Pandhari';
+                partnerName = currentUser === 'Pandhari' ? 'Tanu' : 'Pandhari';
                 chatPartnerName.textContent = partnerName;
 
                 updatePartnerStatus(
@@ -1583,7 +1583,7 @@ io.on('connection', (socket) => {
     activeUsers.set(socket.id, username);
 
     const connectedUsernames = Array.from(new Set(activeUsers.values()));
-    const partner = username === 'Pandhari' ? 'Tanuu' : 'Pandhari';
+    const partner = username === 'Pandhari' ? 'Tanu' : 'Pandhari';
 
     socket.emit('login_success', {
         username: username,
@@ -1761,7 +1761,7 @@ io.on('connection', (socket) => {
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`
 ================================
-    TANUU & PANDHARI CHAT 💗
+    TANU& PANDHARI CHAT 💗
 ================================
 Server active on port: ${PORT}
 `);
