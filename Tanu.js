@@ -13,7 +13,7 @@ const APP_TIMEZONE = 'Asia/Kolkata';
 
 const PASSWORD_USER_MAP = {
     'PEC': 'Pandhari',
-    'Tanuu': 'Aho'
+    'Tanuu': 'Tanuu'
 };
 
 let messageHistory = [];
@@ -53,7 +53,7 @@ app.get('/recent-updates', (req, res) => {
         return res.status(401).json({ error: 'Invalid password' });
     }
 
-    const partner = currentUser === 'Pandhari' ? 'Tanu' : 'Pandhari';
+    const partner = currentUser === 'Pandhari' ? 'Tanuu' : 'Pandhari';
     const partnerMessages = messageHistory.filter(
         msg => msg.sender === partner && !msg.deleted && Number(msg.createdAt || 0) > since
     );
@@ -652,7 +652,7 @@ app.get('/', (req, res) => {
 
                 <div class="user-name-box">
                     <span id="chat-partner-name" class="user-name">
-                        Chat Room
+                        Tanuu 💗
                     </span>
 
                     <span id="partner-status" class="status">
@@ -744,7 +744,7 @@ app.get('/', (req, res) => {
 
     <div id="call-modal">
         <div class="call-header">
-            <div id="call-partner-label" class="call-partner-title">Partner</div>
+            <div id="call-partner-label" class="call-partner-title">Tanuu</div>
             <div id="call-status-label" class="call-state-text">Connecting...</div>
         </div>
 
@@ -962,22 +962,14 @@ app.get('/', (req, res) => {
                 const gain = ctx.createGain();
 
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(
-                    587.33,
-                    ctx.currentTime
-                );
-
-                gain.gain.setValueAtTime(
-                    0.1,
-                    ctx.currentTime
-                );
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
 
                 osc.connect(gain);
                 gain.connect(ctx.destination);
 
                 osc.start();
                 osc.stop(ctx.currentTime + 0.15);
-
             } catch(e) {}
         }
 
@@ -990,9 +982,7 @@ app.get('/', (req, res) => {
             const password = pwdInput.value.trim();
 
             if (!password) {
-                return showError(
-                    'Password taklyabina enter nahi hoil!'
-                );
+                return showError('Password taklyabina enter nahi hoil!');
             }
 
             loginError.style.display = 'none';
@@ -1027,10 +1017,7 @@ app.get('/', (req, res) => {
                 clearSavedSessionPassword();
                 loginScreen.style.display = 'flex';
                 chatScreen.style.display = 'none';
-                showError(
-                    err.message ||
-                    'Chukicha Password! Parat try kara.'
-                );
+                showError(err.message || 'Chukicha Password! Parat try kara.');
                 socket.disconnect();
             });
 
@@ -1040,11 +1027,7 @@ app.get('/', (req, res) => {
                 loginScreen.style.display = 'none';
                 chatScreen.style.display = 'flex';
 
-                partnerName =
-                    currentUser === 'Pandhari'
-                        ? 'Tanu'
-                        : 'Pandhari';
-
+                partnerName = currentUser === 'Pandhari' ? 'Tanuu' : 'Pandhari';
                 chatPartnerName.textContent = partnerName;
 
                 updatePartnerStatus(
@@ -1061,10 +1044,7 @@ app.get('/', (req, res) => {
 
             socket.on('user_status_change', (data) => {
                 if (data.username === partnerName) {
-                    updatePartnerStatus(
-                        data.online,
-                        data.lastSeen
-                    );
+                    updatePartnerStatus(data.online, data.lastSeen);
                 }
             });
 
@@ -1603,7 +1583,7 @@ io.on('connection', (socket) => {
     activeUsers.set(socket.id, username);
 
     const connectedUsernames = Array.from(new Set(activeUsers.values()));
-    const partner = username === 'Pandhari' ? 'Tanu' : 'Pandhari';
+    const partner = username === 'Pandhari' ? 'Tanuu' : 'Pandhari';
 
     socket.emit('login_success', {
         username: username,
@@ -1734,3 +1714,55 @@ io.on('connection', (socket) => {
         for (const [sockId, user] of activeUsers.entries()) {
             if (user === data.to) {
                 io.to(sockId).emit('call_answered', {
+                    from: username,
+                    answer: data.answer
+                });
+            }
+        }
+    });
+
+    socket.on('ice_candidate', (data) => {
+        for (const [sockId, user] of activeUsers.entries()) {
+            if (user === data.to) {
+                io.to(sockId).emit('ice_candidate', {
+                    from: username,
+                    candidate: data.candidate
+                });
+            }
+        }
+    });
+
+    socket.on('end_call', (data) => {
+        for (const [sockId, user] of activeUsers.entries()) {
+            if (user === data.to) {
+                io.to(sockId).emit('call_ended', { from: username });
+            }
+        }
+    });
+
+    socket.on('disconnect', () => {
+        activeUsers.delete(socket.id);
+        userMessageTimes.delete(socket.id);
+
+        const isStillConnected = Array.from(activeUsers.values()).includes(username);
+
+        if (!isStillConnected) {
+            const timeNow = formatISTTime(new Date());
+            lastSeenMap.set(username, timeNow);
+            io.emit('user_status_change', {
+                username: username,
+                online: false,
+                lastSeen: timeNow
+            });
+        }
+    });
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`
+================================
+    TANUU & PANDHARI CHAT 💗
+================================
+Server active on port: ${PORT}
+`);
+});
