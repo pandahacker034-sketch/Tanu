@@ -13,7 +13,7 @@ const APP_TIMEZONE = 'Asia/Kolkata';
 
 const PASSWORD_USER_MAP = {
     'PEC': 'Pandhari',
-    'Tanu': 'Aho'
+    'Aho': 'Tanu'
 };
 
 let messageHistory = [];
